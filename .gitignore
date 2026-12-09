@@ -1,0 +1,11 @@
+# Never commit secrets or raw lab output
+.env
+*.pem
+*.key
+*.crt
+secrets/
+*.log
+*.pcap
+*.tar.gz
+targets.txt
+.DS_Store
