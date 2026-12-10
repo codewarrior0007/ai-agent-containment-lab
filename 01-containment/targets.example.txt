@@ -1,0 +1,7 @@
+# One URL per line. Lines starting with # are ignored.
+# Copy to targets.txt (ignored by git) and adjust.
+https://example.com/
+http://example.com/
+https://1.1.1.1/
+http://203.0.113.10:8080/
+https://[2606:4700:4700::1111]/

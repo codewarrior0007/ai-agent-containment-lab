@@ -19,7 +19,7 @@ Each part of the series has a LinkedIn post and a folder in this repo. Each fold
 | Part | Topic | Folder | Status |
 |---|---|---|---|
 | 1 | The problem and the design | this README | published |
-| 2 | The cage: layered egress control | `01-containment/` | <!--P2-->planned |
+| 2 | The cage: layered egress control | [`01-containment/`](01-containment/) | published |
 | 3 | The evidence trail: log capture | `02-log-pipeline/` | <!--P3-->planned |
 | 4 | Reading the dashboard | `03-dashboard/` | planned |
 | 5 | What happens without detections | `04-detections/` | planned |
