@@ -1,0 +1,21 @@
+# /etc/systemd/system/ctr-log@.service  (lab host)
+#
+# Streams a container's stdout and stderr into syslog, tagged ctr-<container name>.
+# The part after the @ is the container name.
+#
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now ctr-log@<container-name>.service
+#
+# If the container is removed and recreated, restart the unit.
+[Unit]
+Description=Stream logs of container %i into syslog
+After=docker.service
+Requires=docker.service
+
+[Service]
+ExecStart=/bin/bash -c 'set -o pipefail; docker logs --follow --since 0s %i 2>&1 | logger -t ctr-%i'
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,38 @@
+// config.alloy  (collector)
+//
+// Tail the collector's files, label each line with host and logfile taken from the
+// path, and push to Loki. Path layout: /var/log/remote/<host>/<program>.log
+
+local.file_match "remote" {
+  path_targets = [{"__path__" = "/var/log/remote/*/*.log"}]
+  sync_period  = "10s"
+}
+
+discovery.relabel "remote" {
+  targets = local.file_match.remote.targets
+
+  rule {
+    source_labels = ["__path__"]
+    regex         = "/var/log/remote/([^/]+)/([^/]+)\\.log"
+    replacement   = "$1"
+    target_label  = "host"
+  }
+
+  rule {
+    source_labels = ["__path__"]
+    regex         = "/var/log/remote/([^/]+)/([^/]+)\\.log"
+    replacement   = "$2"
+    target_label  = "logfile"
+  }
+}
+
+loki.source.file "remote" {
+  targets    = discovery.relabel.remote.output
+  forward_to = [loki.write.default.receiver]
+}
+
+loki.write "default" {
+  endpoint {
+    url = "http://127.0.0.1:3100/loki/api/v1/push"
+  }
+}
