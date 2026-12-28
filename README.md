@@ -21,10 +21,10 @@ Each part of the series has a LinkedIn post and a folder in this repo. Each fold
 | 1 | The problem and the design | this README | published |
 | 2 | The cage: layered egress control | [`01-containment/`](01-containment/) | published |
 | 3 | The evidence trail: log capture | [`02-log-pipeline/`](02-log-pipeline/) | published |
-| 4 | Reading the dashboard | `03-dashboard/` | planned |
-| 5 | What happens without detections | `04-detections/` | planned |
-| 6 | The same hunts in Azure, AWS and GCP | `05-cloud-hunting/` | planned |
-| 7 | Lessons and failures | `LESSONS.md` | planned |
+| 4 | Reading the dashboard | [`03-dashboard/`](03-dashboard/) | published |
+| 5 | Lessons: what broke and what held | `LESSONS.md` | next |
+
+The series was first planned as seven parts. Detections and the cloud versions of the hunts are not part of it: detection rules stay private, and the cloud hunts have not been built or tested.
 
 ## What is published, and what is not
 
