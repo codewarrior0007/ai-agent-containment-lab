@@ -12,6 +12,8 @@ An isolated host runs an autonomous offensive agent against a deliberately vulne
 2. If a control fails, what is the first signal, and how fast does it arrive?
 3. Can the same hunting ideas be taken to Azure, AWS and GCP?
 
+Where these ended up is in [LESSONS.md](LESSONS.md).
+
 ## Series
 
 Each part of the series has a LinkedIn post and a folder in this repo. Each folder is tagged (`part-1`, `part-2`, ...) so a post can link to the exact state of the repo it describes.
@@ -22,7 +24,7 @@ Each part of the series has a LinkedIn post and a folder in this repo. Each fold
 | 2 | The cage: layered egress control | [`01-containment/`](01-containment/) | published |
 | 3 | The evidence trail: log capture | [`02-log-pipeline/`](02-log-pipeline/) | published |
 | 4 | Reading the dashboard | [`03-dashboard/`](03-dashboard/) | published |
-| 5 | Lessons: what broke and what held | `LESSONS.md` | next |
+| 5 | Lessons: what broke and what held | [`LESSONS.md`](LESSONS.md) | published |
 
 The series was first planned as seven parts. Detections and the cloud versions of the hunts are not part of it: detection rules stay private, and the cloud hunts have not been built or tested.
 
